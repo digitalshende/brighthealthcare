@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bright Health Care | Advanced Medical Imaging & Critical Care</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- CSS RESET & VARIABLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-blue: #0077B5;
+      --white: #ffffff;
+      --off-white: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-600: #475569;
+      --gray-800: #1e293b;
+      --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--gray-800);
+      background-color: var(--white);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* ---------- UTILITY CLASSES ---------- */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 2.5rem;
+      position: relative;
+      padding-bottom: 0.75rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 80px;
+      height: 4px;
+      background: var(--primary-blue);
+      border-radius: 4px;
+    }
+
+    .text-center .section-title::after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary-blue);
+      color: var(--white);
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: var(--primary-blue);
+      border-color: var(--primary-blue);
+    }
+
+    /* ---------- HEADER & NAVIGATION ---------- */
+    header {
+      background: var(--primary-blue);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      font-weight: 300;
+      font-size: 0.9rem;
+      display: block;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-menu a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.2s;
+      font-size: 1.05rem;
+    }
+
+    .nav-menu a:hover, .nav-menu a.active {
+      opacity: 0.8;
+      border-bottom: 2px solid white;
+      padding-bottom: 0.25rem;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    /* ---------- HERO SECTION ---------- */
+    .hero {
+      background: linear-gradient(135deg, #e6f0fa 0%, #ffffff 100%);
+      padding: 4rem 0;
+    }
+
+    .hero-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .hero-content h2 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: var(--gray-600);
+      margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+    }
+
+    /* ---------- BRANDS SECTION ---------- */
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .brand-card {
+      background: var(--off-white);
+      border-radius: 24px;
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      border: 1px solid rgba(0,119,181,0.1);
+    }
+
+    .brand-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .brand-card h3 {
+      color: var(--primary-blue);
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-card ul {
+      list-style: none;
+    }
+
+    .brand-card li {
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed rgba(0,119,181,0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-card li i {
+      color: var(--primary-blue);
+      width: 20px;
+    }
+
+    /* ---------- PRODUCT TABS (ADV. JS) ---------- */
+    .product-tabs {
+      background: var(--off-white);
+      border-radius: 32px;
+      padding: 2rem;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 2px solid var(--primary-blue);
+      color: var(--primary-blue);
+      padding: 0.8rem 2rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 1rem;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary-blue);
+      color: var(--white);
+    }
+
+    .tab-panel {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tab-panel.active-panel {
+      display: grid;
+    }
+
+    .product-item {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-weight: 500;
+    }
+
+    .product-item i {
+      color: var(--primary-blue);
+      font-size: 1.8rem;
+    }
+
+    /* ---------- COVERAGE & INDUSTRIES ---------- */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .coverage-list, .industry-list {
+      list-style: none;
+    }
+
+    .coverage-list li, .industry-list li {
+      padding: 0.7rem 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .coverage-list i, .industry-list i {
+      color: var(--primary-blue);
+      width: 24px;
+    }
+
+    /* ---------- WHY CHOOSE US ---------- */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .why-card {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      padding: 2rem 1.5rem;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .why-card i {
+      font-size: 2.5rem;
+      color: var(--primary-blue);
+      margin-bottom: 1rem;
+    }
+
+    /* ---------- CONTACT SECTION ---------- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: var(--off-white);
+      border-radius: 32px;
+      padding: 3rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-item i {
+      font-size: 1.8rem;
+      color: var(--primary-blue);
+      width: 40px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-links a {
+      color: var(--primary-blue);
+      font-size: 2rem;
+      transition: transform 0.2s;
+    }
+
+    .social-links a:hover {
+      transform: translateY(-3px);
+    }
+
+    .map-placeholder {
+      background: #d9eaf5;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-blue);
+      font-weight: 500;
+      min-height: 250px;
+      border: 2px dashed var(--primary-blue);
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: var(--gray-800);
+      color: var(--white);
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* ---------- BACK TO TOP BUTTON ---------- */
+    #backToTop {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary-blue);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      z-index: 99;
+    }
+
+    #backToTop:hover {
+      background: #005a8c;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .hero-container, .two-col-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        background: var(--primary-blue);
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: var(--shadow-md);
+      }
+      .nav-menu.active {
+        display: flex;
+      }
+      .hamburger {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 1rem; }
+      .section-title { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <h1>Bright Health Care <span>Satara</span></h1>
+      </div>
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#brands" class="nav-link">Brands</a></li>
+          <li><a href="#products" class="nav-link">Products</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / HOME -->
+    <section id="home" class="hero">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <h2>Advanced Medical Imaging & Critical Care Solutions</h2>
+          <p>Trusted medical equipment supplier serving Western Maharashtra, Marathwada & North Karnataka since 2014.</p>
+          <a href="#contact" class="btn">Get in touch</a>
+          <div class="hero-stats">
+            <div class="stat-item"><span class="stat-number">12+</span> <span>Years</span></div>
+            <div class="stat-item"><span class="stat-number">3</span> <span>Global Brands</span></div>
+            <div class="stat-item"><span class="stat-number">24/7</span> <span>Support</span></div>
+          </div>
+        </div>
+        <div style="background: #cce4f0; border-radius: 40px; min-height: 300px; display: flex; align-items: center; justify-content: center; color: var(--primary-blue); font-size: 1.2rem;">
+          <i class="fas fa-microscope" style="font-size: 5rem; opacity: 0.7;"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">About Bright Health Care</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem;">Established in 2014, Bright Health Care (BHC), Satara is a trusted name in healthcare, specializing in advanced medical imaging systems and critical care equipment. We serve hospitals, diagnostic centers, nursing homes, and clinics across Satara and beyond with multinational brands and strong after-sales support.</p>
+        <div style="display: flex; gap: 2rem; flex-wrap: wrap; background: var(--off-white); padding: 2rem; border-radius: 32px;">
+          <div><i class="fas fa-flask" style="color: var(--primary-blue);"></i> <strong>Biomedical Engineering</strong> — end-to-end sales, installation & service.</div>
+          <div><i class="fas fa-heartbeat" style="color: var(--primary-blue);"></i> <strong>Critical Care</strong> — ICU, OT & emergency.</div>
+          <div><i class="fas fa-x-ray" style="color: var(--primary-blue);"></i> <strong>Imaging</strong> — CR, DR, C-Arm, Endoscopy.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRANDS / AUTHORIZED AGENCIES -->
+    <section id="brands" class="section" style="background: var(--off-white);">
+      <div class="container">
+        <h2 class="section-title">Authorized Global Partners</h2>
+        <div class="brand-grid">
+          <div class="brand-card">
+            <h3><i class="fas fa-camera-retro"></i> OLYMPUS</h3>
+            <ul>
+              <li><i class="fas fa-check-circle"></i> Endoscopy Systems</li>
+              <li><i class="fas fa-check-circle"></i> Laparoscopy Systems</li>
+              <li><i class="fas fa-check-circle"></i> Endoscope Machines</li>
+              <li><i class="fas fa-check-circle"></i> Laparoscopic Instruments</li>
+            </ul>
+          </div>
+          <div class="brand-card">
+            <h3><i class="fas fa-camera"></i> KONICA MINOLTA</h3>
+            <ul>
+              <li><i class="fas fa-check-circle"></i> Computed Radiography (CR)</li>
+              <li><i class="fas fa-check-circle"></i> Digital Radiography (DR)</li>
+              <li><i class="fas fa-check-circle"></i> Advanced Digital X-Ray</li>
+            </ul>
+          </div>
+          <div class="brand-card">
+            <h3><i class="fas fa-bolt"></i> MEDION HEALTHCARE</h3>
+            <ul>
+              <li><i class="fas fa-check-circle"></i> All Types X-Ray Machines</li>
+              <li><i class="fas fa-check-circle"></i> C-Arm Machines (latest tech)</li>
+              <li><i class="fas fa-check-circle"></i> Mobile & Fixed Imaging</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT DIVISIONS with TABS (Advanced JS) -->
+    <section id="products" class="section">
+      <div class="container">
+        <h2 class="section-title">Our Product Divisions</h2>
+        <div class="product-tabs">
+          <div class="tab-buttons">
+            <button class="tab-btn active" id="tab1">Medical Imaging</button>
+            <button class="tab-btn" id="tab2">Critical Care</button>
+          </div>
+          <!-- Panel 1: Imaging -->
+          <div class="tab-panel active-panel" id="panel1">
+            <div class="product-item"><i class="fas fa-x-ray"></i> Digital X-Ray Machines</div>
+            <div class="product-item"><i class="fas fa-cog"></i> Computed Radiography (CR)</div>
+            <div class="product-item"><i class="fas fa-rotate"></i> C-Arm Machines</div>
+            <div class="product-item"><i class="fas fa-capsules"></i> Endoscopy Machines</div>
+            <div class="product-item"><i class="fas fa-syringe"></i> Laparoscopy Machines</div>
+          </div>
+          <!-- Panel 2: Critical Care -->
+          <div class="tab-panel" id="panel2">
+            <div class="product-item"><i class="fas fa-lungs"></i> Ventilators</div>
+            <div class="product-item"><i class="fas fa-heart"></i> Multiparameter Monitors</div>
+            <div class="product-item"><i class="fas fa-syringe"></i> Syringe Pumps</div>
+            <div class="product-item"><i class="fas fa-bed-pulse"></i> Anesthesia Workstations</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES & COVERAGE -->
+    <section id="services" class="section" style="background: var(--off-white);">
+      <div class="container">
+        <h2 class="section-title">Sales, Service & Coverage</h2>
+        <div class="two-col-grid">
+          <div>
+            <h3 style="color: var(--primary-blue); margin-bottom: 1rem;"><i class="fas fa-tools"></i> Service excellence</h3>
+            <ul class="coverage-list">
+              <li><i class="fas fa-check"></i> Complete sales & service support</li>
+              <li><i class="fas fa-check"></i> Installation & commissioning</li>
+              <li><i class="fas fa-check"></i> Preventive maintenance</li>
+              <li><i class="fas fa-check"></i> Emergency breakdown services</li>
+              <li><i class="fas fa-check"></i> AMC & technical support</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="color: var(--primary-blue); margin-bottom: 1rem;"><i class="fas fa-map-marker-alt"></i> Coverage area</h3>
+            <ul class="coverage-list">
+              <li><i class="fas fa-location-dot"></i> Western Maharashtra</li>
+              <li><i class="fas fa-location-dot"></i> Marathwada</li>
+              <li><i class="fas fa-location-dot"></i> North Karnataka</li>
+            </ul>
+            <h3 style="color: var(--primary-blue); margin: 2rem 0 1rem;"><i class="fas fa-hospital"></i> Industries served</h3>
+            <ul class="industry-list">
+              <li><i class="fas fa-building"></i> Hospitals & Multispecialty</li>
+              <li><i class="fas fa-diagnoses"></i> Diagnostic Centers</li>
+              <li><i class="fas fa-home"></i> Nursing Homes</li>
+              <li><i class="fas fa-graduation-cap"></i> Medical Colleges</li>
+              <li><i class="fas fa-scalpel"></i> Surgical Centers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Why Choose Bright Health Care?</h2>
+        <div class="why-grid">
+          <div class="why-card"><i class="fas fa-calendar-alt"></i> <strong>Est. 2014</strong><br>12+ years of trust</div>
+          <div class="why-card"><i class="fas fa-globe"></i> <strong>Multinational brands</strong><br>Olympus, Konica, Medion</div>
+          <div class="why-card"><i class="fas fa-microscope"></i> <strong>Imaging & Critical care</strong><br>Specialized focus</div>
+          <div class="why-card"><i class="fas fa-user-md"></i> <strong>Expert engineers</strong><br>Biomedical team 24/7</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section" style="background: var(--off-white);">
+      <div class="container">
+        <h2 class="section-title">Contact & Location</h2>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:brighthealthcaremh@gmail.com" style="color: var(--gray-800); text-decoration: none;">brighthealthcaremh@gmail.com</a></div>
+            <div class="contact-item"><i class="fas fa-phone-alt"></i> <a href="tel:+919960790006" style="color: var(--gray-800); text-decoration: none;">+91 99607 90006</a></div>
+            <div class="contact-item"><i class="fas fa-map-pin"></i> Plot no 18 Doorwani, St Colony Rd, Shahunagar, Satara, Maharashtra 415001</div>
+            <div class="social-links">
+              <a href="https://www.linkedin.com/company/bright-health-care/" target="_blank"><i class="fab fa-linkedin"></i></a>
+              <a href="https://x.com/bhc_2026" target="_blank"><i class="fab fa-x-twitter"></i></a>
+              <a href="https://www.dibiz.com/brighthealthcaremh" target="_blank"><i class="fas fa-building"></i></a>
+            </div>
+          </div>
+          <div class="map-placeholder">
+            <a href="https://maps.google.com/?q=Plot no 18 Doorwani, St Colony Rd, Shahunagar, Satara, Maharashtra 415001" target="_blank" style="color: var(--primary-blue); text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+              <i class="fas fa-map-marked-alt" style="font-size: 3rem;"></i> <span>Open in Google Maps</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Bright Health Care, Satara. All rights reserved. | Designed with care in Maharashtra.</p>
+  </footer>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button id="backToTop"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- ADVANCED JAVASCRIPT -->
+  <script>
+    (function() {
+      // ---------- Mobile menu toggle ----------
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('navMenu');
+
+      if (hamburger) {
+        hamburger.addEventListener('click', () => {
+          navMenu.classList.toggle('active');
+        });
+      }
+
+      // ---------- Smooth scroll & active nav highlight ----------
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('section[id]');
+
+      function setActiveLink() {
+        let scrollY = window.scrollY;
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 100;
+          const sectionHeight = section.offsetHeight;
+          const sectionId = section.getAttribute('id');
+          if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+            navLinks.forEach(link => {
+              link.classList.remove('active');
+              if (link.getAttribute('href') === '#' + sectionId) {
+                link.classList.add('active');
+              }
+            });
+          }
+        });
+      }
+
+      window.addEventListener('scroll', setActiveLink);
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href').substring(1);
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+          }
+          // close mobile menu if open
+          navMenu.classList.remove('active');
+        });
+      });
+
+      // ---------- Product tabs ----------
+      const tab1 = document.getElementById('tab1');
+      const tab2 = document.getElementById('tab2');
+      const panel1 = document.getElementById('panel1');
+      const panel2 = document.getElementById('panel2');
+
+      if (tab1 && tab2) {
+        tab1.addEventListener('click', () => {
+          tab1.classList.add('active');
+          tab2.classList.remove('active');
+          panel1.classList.add('active-panel');
+          panel2.classList.remove('active-panel');
+        });
+        tab2.addEventListener('click', () => {
+          tab2.classList.add('active');
+          tab1.classList.remove('active');
+          panel2.classList.add('active-panel');
+          panel1.classList.remove('active-panel');
+        });
+      }
+
+      // ---------- Back to top button ----------
+      const backToTop = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+          backToTop.style.display = 'flex';
+        } else {
+          backToTop.style.display = 'none';
+        }
+      });
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // ---------- Dynamic year (optional) ----------
+      // (nothing needed, but we keep 2026 as per X profile)
+    })();
+  </script>
+</body>
+</html>
